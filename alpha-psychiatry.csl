@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0">
+  <info>
+    <title>Alpha Psychiatry (Custom)</title>
+    <id>http://www.zotero.org/styles/alpha-psychiatry-custom</id>
+    <link href="http://www.zotero.org/styles/vancouver" rel="template"/>
+    <author>
+      <name>Custom by ChatGPT</name>
+    </author>
+    <category citation-format="numeric"/>
+    <updated>2026-04-21T00:00:00+00:00</updated>
+  </info>
+
+  <!-- Author formatting -->
+  <macro name="author">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " initialize-with=""/>
+      <et-al term="et-al"/>
+    </names>
+  </macro>
+
+  <!-- Title -->
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <!-- Journal -->
+  <macro name="container">
+    <text variable="container-title"/>
+  </macro>
+
+  <!-- DOI -->
+  <macro name="doi">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix=" https://doi.org/"/>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- Citation -->
+  <citation collapse="citation-number">
+    <layout prefix="[" suffix="]" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- Bibliography -->
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout suffix=".">
+      
+      <!-- Authors -->
+      <text macro="author" suffix=". "/>
+
+      <!-- Title -->
+      <text macro="title" suffix=". "/>
+
+      <!-- Journal -->
+      <text macro="container" suffix=". "/>
+
+      <!-- Year; Volume: pages -->
+      <group>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+        <text value="; "/>
+        <text variable="volume"/>
+        <text value=": "/>
+        <text variable="page"/>
+      </group>
+
+      <!-- DOI -->
+      <text macro="doi"/>
+
+    </layout>
+  </bibliography>
+</style>
