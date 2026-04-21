@@ -5,16 +5,16 @@
     <id>http://www.zotero.org/styles/alpha-psychiatry-custom</id>
     <link href="http://www.zotero.org/styles/vancouver" rel="template"/>
     <author>
-      <name>Custom by ChatGPT</name>
+      <name>Custom</name>
     </author>
     <category citation-format="numeric"/>
     <updated>2026-04-21T00:00:00+00:00</updated>
   </info>
 
-  <!-- Author formatting -->
+  <!-- Authors -->
   <macro name="author">
     <names variable="author">
-      <name form="short" and="text" delimiter=", " initialize-with=""/>
+      <name delimiter=", " initialize-with=""/>
       <et-al term="et-al"/>
     </names>
   </macro>
@@ -25,53 +25,48 @@
   </macro>
 
   <!-- Journal -->
-  <macro name="container">
+  <macro name="journal">
     <text variable="container-title"/>
+  </macro>
+
+  <!-- Year Volume Pages -->
+  <macro name="year-volume-pages">
+    <group>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+      <text value="; "/>
+      <text variable="volume"/>
+      <text value=": "/>
+      <text variable="page"/>
+    </group>
   </macro>
 
   <!-- DOI -->
   <macro name="doi">
     <choose>
       <if variable="DOI">
-        <text variable="DOI" prefix=" https://doi.org/"/>
+        <text value=" https://doi.org/"/>
+        <text variable="DOI"/>
       </if>
     </choose>
   </macro>
 
   <!-- Citation -->
   <citation collapse="citation-number">
-    <layout prefix="[" suffix="]" delimiter=",">
+    <layout prefix="[" suffix="]" delimiter=", ">
       <text variable="citation-number"/>
     </layout>
   </citation>
 
   <!-- Bibliography -->
-  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+  <bibliography et-al-min="7" et-al-use-first="6">
     <layout suffix=".">
-      
-      <!-- Authors -->
       <text macro="author" suffix=". "/>
-
-      <!-- Title -->
       <text macro="title" suffix=". "/>
-
-      <!-- Journal -->
-      <text macro="container" suffix=". "/>
-
-      <!-- Year; Volume: pages -->
-      <group>
-        <date variable="issued">
-          <date-part name="year"/>
-        </date>
-        <text value="; "/>
-        <text variable="volume"/>
-        <text value=": "/>
-        <text variable="page"/>
-      </group>
-
-      <!-- DOI -->
+      <text macro="journal" suffix=". "/>
+      <text macro="year-volume-pages"/>
       <text macro="doi"/>
-
     </layout>
   </bibliography>
 </style>
